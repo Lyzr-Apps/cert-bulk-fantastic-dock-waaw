@@ -1,0 +1,60 @@
+{
+  "agent_name": "Certificate Generator Agent",
+  "agent_id": "69a27a5b96ed232cfb0c7c4e",
+  "description": "Validates uploaded template placeholders against data columns, orchestrates bulk certificate generation by mapping each data row to template fields, skips failed entries with error logging, and returns a generation summary with downloadable ZIP output. Supports CSV/Excel upload and Google Sheets as data source.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "summary": {
+        "success_count": "number",
+        "error_count": "number",
+        "total_count": "number"
+      },
+      "error_log": [
+        {
+          "row": "number",
+          "reason": "string"
+        }
+      ],
+      "certificates": [
+        {
+          "filename": "string",
+          "status": "string"
+        }
+      ],
+      "message": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "summary": {
+        "success_count": 0,
+        "error_count": 0,
+        "total_count": 0
+      },
+      "error_log": [
+        {
+          "row": 0,
+          "reason": "Reason for failure"
+        }
+      ],
+      "certificates": [
+        {
+          "filename": "Generated certificate filename",
+          "status": "Status of generation: success or failed"
+        }
+      ],
+      "message": "Overall status message summarizing the generation results"
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input (Template + Data)",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "certificate_agent",
+      "type": "Agent",
+      "label": "Certificate Generator Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Certificate Output (ZIP)",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "certificate_agent"
+    },
+    {
+      "source": "certificate_agent",
+      "target": "output_node"
+    }
+  ],
+  "agents": [
+    {
+      "node_id": "certificate_agent",
+      "agent_id": "69a27a5b96ed232cfb0c7c4e",
+      "name": "Certificate Generator Agent",
+      "description": "Validates uploaded template placeholders against data columns, orchestrates bulk certificate generation by mapping each data row to template fields, skips failed entries with error logging, and returns a generation summary with downloadable ZIP output. Supports CSV/Excel upload and Google Sheets as data source.",
+      "provider_id": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": true,
+      "tool_configs": [
+        {
+          "tool_name": "googlesheets",
+          "tool_source": "composio",
+          "persist_auth": true,
+          "action_names": ["GOOGLESHEETS_GET_SPREADSHEET_DATA"]
+        }
+      ]
+    }
+  ]
+}

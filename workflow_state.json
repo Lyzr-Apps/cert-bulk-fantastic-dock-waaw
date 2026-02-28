@@ -1,0 +1,43 @@
+{
+  "agents": [
+    {
+      "agent_id": "69a27a5b96ed232cfb0c7c4e",
+      "name": "Certificate Generator Agent",
+      "node_id": "certificate_agent",
+      "agent_type": "json",
+      "file_output": true,
+      "has_module_outputs": true,
+      "tool_configs": [
+        {
+          "tool_name": "googlesheets",
+          "tool_source": "composio",
+          "action_names": ["GOOGLESHEETS_GET_SPREADSHEET_DATA"]
+        }
+      ],
+      "response_schema": {
+        "result": {
+          "summary": {
+            "success_count": "number",
+            "error_count": "number",
+            "total_count": "number"
+          },
+          "error_log": [
+            {
+              "row": "number",
+              "reason": "string"
+            }
+          ],
+          "certificates": [
+            {
+              "filename": "string",
+              "status": "string"
+            }
+          ],
+          "message": "string"
+        }
+      }
+    }
+  ],
+  "workflow_pattern": "single_agent",
+  "created_at": "2026-02-28"
+}
