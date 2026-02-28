@@ -1,9 +1,16 @@
 'use client'
 
 import React from 'react'
-import { FiAlertCircle } from 'react-icons/fi'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+
+const IconAlertCircle = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="8" x2="12" y2="12" />
+    <line x1="12" y1="16" x2="12.01" y2="16" />
+  </svg>
+)
 
 interface GenerationSectionProps {
   canGenerate: boolean
@@ -73,7 +80,7 @@ export default function GenerationSection({
 
           {generationError && (
             <div className="flex items-center gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-sm text-destructive w-full max-w-md">
-              <FiAlertCircle className="w-4 h-4 flex-shrink-0" />
+              <IconAlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{generationError}</span>
             </div>
           )}

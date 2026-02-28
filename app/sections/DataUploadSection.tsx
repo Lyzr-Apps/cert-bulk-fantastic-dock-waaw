@@ -1,13 +1,59 @@
 'use client'
 
 import React, { useRef, useCallback } from 'react'
-import { FiUpload, FiFile, FiX, FiAlertCircle, FiLink, FiTable } from 'react-icons/fi'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
+
+const IconUpload = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="17 8 12 3 7 8" />
+    <line x1="12" y1="3" x2="12" y2="15" />
+  </svg>
+)
+
+const IconFile = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+    <polyline points="13 2 13 9 20 9" />
+  </svg>
+)
+
+const IconX = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+)
+
+const IconAlertCircle = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="8" x2="12" y2="12" />
+    <line x1="12" y1="16" x2="12.01" y2="16" />
+  </svg>
+)
+
+const IconTable = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+    <line x1="3" y1="9" x2="21" y2="9" />
+    <line x1="3" y1="15" x2="21" y2="15" />
+    <line x1="9" y1="3" x2="9" y2="21" />
+    <line x1="15" y1="3" x2="15" y2="21" />
+  </svg>
+)
+
+const IconLink = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  </svg>
+)
 
 interface UploadedFileInfo {
   name: string
@@ -94,11 +140,11 @@ export default function DataUploadSection({
         <Tabs value={dataMode} onValueChange={(v) => onDataModeChange(v as 'file' | 'sheets')}>
           <TabsList className="mb-4">
             <TabsTrigger value="file" className="flex items-center gap-1.5">
-              <FiTable className="w-3.5 h-3.5" />
+              <IconTable className="w-3.5 h-3.5" />
               Upload File
             </TabsTrigger>
             <TabsTrigger value="sheets" className="flex items-center gap-1.5">
-              <FiLink className="w-3.5 h-3.5" />
+              <IconLink className="w-3.5 h-3.5" />
               Google Sheets
             </TabsTrigger>
           </TabsList>
@@ -118,7 +164,7 @@ export default function DataUploadSection({
                   onChange={handleFileChange}
                   className="hidden"
                 />
-                <FiUpload className="w-8 h-8 mx-auto text-muted-foreground mb-3" />
+                <IconUpload className="w-8 h-8 mx-auto text-muted-foreground mb-3" />
                 <p className="text-sm font-medium text-foreground">Drag and drop your data file here</p>
                 <p className="text-xs text-muted-foreground mt-1">or click to browse. Accepted: CSV, XLSX, XLS</p>
                 {isUploading && (
@@ -131,7 +177,7 @@ export default function DataUploadSection({
             ) : (
               <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg border border-border">
                 <div className="flex items-center gap-3">
-                  <FiFile className="w-5 h-5 text-primary flex-shrink-0" />
+                  <IconFile className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
                     <p className="text-sm font-medium text-foreground">{dataFile.name}</p>
                     <p className="text-xs text-muted-foreground">{formatFileSize(dataFile.size)}</p>
@@ -141,14 +187,14 @@ export default function DataUploadSection({
                   )}
                 </div>
                 <Button variant="ghost" size="sm" onClick={onRemoveData}>
-                  <FiX className="w-4 h-4" />
+                  <IconX className="w-4 h-4" />
                 </Button>
               </div>
             )}
 
             {uploadError && (
               <div className="flex items-center gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-sm text-destructive">
-                <FiAlertCircle className="w-4 h-4 flex-shrink-0" />
+                <IconAlertCircle className="w-4 h-4 flex-shrink-0" />
                 {uploadError}
               </div>
             )}

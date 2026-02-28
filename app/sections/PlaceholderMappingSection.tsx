@@ -1,11 +1,31 @@
 'use client'
 
 import React from 'react'
-import { FiCheck, FiAlertTriangle } from 'react-icons/fi'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Label } from '@/components/ui/label'
+
+const IconCheck = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+)
+
+const IconAlertTriangle = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+)
+
+const IconArrowRight = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+)
 
 interface PlaceholderMappingSectionProps {
   placeholders: string[]
@@ -51,7 +71,7 @@ export default function PlaceholderMappingSection({
       <CardContent className="space-y-4">
         {!hasBothSides && (
           <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg text-sm text-muted-foreground">
-            <FiAlertTriangle className="w-4 h-4 flex-shrink-0" />
+            <IconAlertTriangle className="w-4 h-4 flex-shrink-0" />
             {placeholders.length === 0
               ? 'Set placeholders in the template section above'
               : 'Add data columns in the data section above'}
@@ -66,11 +86,11 @@ export default function PlaceholderMappingSection({
               </span>
               {allMapped ? (
                 <Badge className="bg-green-500/10 text-green-600 border-green-500/20">
-                  <FiCheck className="w-3 h-3 mr-1" /> All Mapped
+                  <IconCheck className="w-3 h-3 mr-1" /> All Mapped
                 </Badge>
               ) : (
                 <Badge variant="outline" className="text-amber-600 border-amber-500/30">
-                  <FiAlertTriangle className="w-3 h-3 mr-1" /> Incomplete
+                  <IconAlertTriangle className="w-3 h-3 mr-1" /> Incomplete
                 </Badge>
               )}
             </div>
@@ -85,9 +105,7 @@ export default function PlaceholderMappingSection({
                     </div>
                   </div>
                   <div className="flex items-center text-muted-foreground pt-5">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-                    </svg>
+                    <IconArrowRight />
                   </div>
                   <div className="flex-1 min-w-0">
                     <Label className="text-xs text-muted-foreground mb-1 block">Data Column</Label>

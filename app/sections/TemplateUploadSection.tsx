@@ -1,12 +1,41 @@
 'use client'
 
 import React, { useRef, useCallback } from 'react'
-import { FiUpload, FiFile, FiX, FiAlertCircle } from 'react-icons/fi'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
+
+const IconUpload = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="17 8 12 3 7 8" />
+    <line x1="12" y1="3" x2="12" y2="15" />
+  </svg>
+)
+
+const IconFile = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+    <polyline points="13 2 13 9 20 9" />
+  </svg>
+)
+
+const IconX = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+)
+
+const IconAlertCircle = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="8" x2="12" y2="12" />
+    <line x1="12" y1="16" x2="12.01" y2="16" />
+  </svg>
+)
 
 interface UploadedFileInfo {
   name: string
@@ -98,7 +127,7 @@ export default function TemplateUploadSection({
               onChange={handleFileChange}
               className="hidden"
             />
-            <FiUpload className="w-8 h-8 mx-auto text-muted-foreground mb-3" />
+            <IconUpload className="w-8 h-8 mx-auto text-muted-foreground mb-3" />
             <p className="text-sm font-medium text-foreground">Drag and drop your template here</p>
             <p className="text-xs text-muted-foreground mt-1">or click to browse. Accepted: PDF, PNG, JPG</p>
             {isUploading && (
@@ -111,7 +140,7 @@ export default function TemplateUploadSection({
         ) : (
           <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg border border-border">
             <div className="flex items-center gap-3">
-              <FiFile className="w-5 h-5 text-primary flex-shrink-0" />
+              <IconFile className="w-5 h-5 text-primary flex-shrink-0" />
               <div>
                 <p className="text-sm font-medium text-foreground">{templateFile.name}</p>
                 <p className="text-xs text-muted-foreground">{formatFileSize(templateFile.size)}</p>
@@ -121,14 +150,14 @@ export default function TemplateUploadSection({
               )}
             </div>
             <Button variant="ghost" size="sm" onClick={onRemoveTemplate}>
-              <FiX className="w-4 h-4" />
+              <IconX className="w-4 h-4" />
             </Button>
           </div>
         )}
 
         {uploadError && (
           <div className="flex items-center gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-sm text-destructive">
-            <FiAlertCircle className="w-4 h-4 flex-shrink-0" />
+            <IconAlertCircle className="w-4 h-4 flex-shrink-0" />
             {uploadError}
           </div>
         )}
@@ -151,7 +180,7 @@ export default function TemplateUploadSection({
           {placeholders.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-2">
               {placeholders.map((p) => (
-                <Badge key={p} variant="outline" className="text-xs">{p}</Badge>
+                <Badge key={p} variant="outline" className="text-xs">{`{{${p}}}`}</Badge>
               ))}
             </div>
           )}
